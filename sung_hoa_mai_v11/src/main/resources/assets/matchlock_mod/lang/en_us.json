@@ -1,9 +1,0 @@
-{
-  "item.matchlock_mod.matchlock_musket": "Matchlock Musket",
-  "item.matchlock_mod.copper_ammo": "Copper Ammo",
-  "entity.matchlock_mod.copper_ammo": "Copper Ammo",
-  "category.matchlock_mod.musket": "Matchlock Mod",
-  "key.matchlock_mod.reload": "Reload Musket",
-  "key.matchlock_mod.inspect": "Inspect Musket",
-  "key.matchlock_mod.config": "Open Musket Config"
-}
