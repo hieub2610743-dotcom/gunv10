@@ -1,0 +1,48 @@
+MATCHLOCK MOD (SÚNG HỎA MAI) v12 — FABRIC 1.20.1 + GECKOLIB 4
+==============================================================
+
+1. YÊU CẦU CÀI ĐẶT KHI CHƠI
+----------------------------
+- Minecraft Java Edition 1.20.1
+- Fabric Loader >= 0.15.0 (khuyên dùng 0.15.11)
+- Fabric API (1.20.1, bản 0.92.2+1.20.1 trở lên)
+- GeckoLib 4 cho Fabric 1.20.1 (>= 4.4, bản build dùng 4.4.9)
+
+2. THAY ĐỔI MỚI Ở BẢN v12 (MOD v1.4.1)
+---------------------------------------
+- Sửa lỗi migrate Gson trong config (`configVersion = 3`): dùng
+  `JsonParser.parseString` đọc trực tiếp khóa `"configVersion"` gốc trong file
+  JSON (và gói đồng bộ server->client), tự động phát hiện file cũ v9/v10 thiếu
+  khóa hoặc v11 (`configVersion = 2`) để đặt lại riêng bộ thông số tay về mặc
+  định mới mà vẫn giữ nguyên tốc độ đạn, sát thương, mưa, thời gian nạp,
+  ADS/Inspect và `gunScale`.
+- Khóa chặt 2 tay vào thân súng (không cần kéo dài nối vai xuống mép dưới):
+  giữ mở stack `gunScale` xuyên suốt lúc vẽ súng lẫn 2 tay, áp dụng 100%
+  transform bone `root` nên tay bám chặt súng ở mọi trạng thái (Idle, ADS,
+  Shoot, Aim Shoot, Misfire, Reload, Inspect).
+- Quay về tỷ lệ tay Minecraft tự nhiên (`armWidthScale = 0.60`,
+  `armLengthScale = 0.72`, tự chia `1 / gunScale` để tay không phình theo súng),
+  vẽ trực tiếp `ModelPart` ở góc xoay `(0, 0, 0)` để bỏ góc yaw dư của
+  `CrossbowPosing`, hỗ trợ đúng cả skin rộng (Steve 4px) lẫn thon (Alex 3px).
+- Căn giữa 2 điểm nắm dưới báng súng (`LEFT_HOLD_B = {0, 8.05, -5.5}`,
+  `RIGHT_HOLD_B = {0, 7.50, 5.2}` theo hệ Bedrock), đồng bộ tách riêng từng mảng
+  `pos_t`/`rot_t` của mọi animation (`reload`, `inspect`, `shoot`, `aim_shoot`,
+  `misfire`) trực tiếp từ `sung_hoa_mai.animation.json`, kèm 22 keyframe tay
+  trái nạp đạn khớp `pan_flash`, `muzzle` và `ramrod`.
+
+3. CÁCH BUILD FILE .JAR TRÊN GITHUB ACTIONS
+--------------------------------------------
+1. Giải nén sung_hoa_mai_v12.zip vào một thư mục.
+2. Đưa TOÀN BỘ tệp & thư mục bên trong lên THƯ MỤC GỐC repo GitHub
+   (nhớ bật hiển thị tệp ẩn để không bỏ sót .github/ và .gitignore).
+3. Commit / Push lên nhánh chính -> tab Actions -> chờ workflow
+   "Build Fabric 1.20.1 Mod" chạy xanh -> tải artifact matchlock_mod-fabric-1.20.1.
+
+4. ĐIỀU KHIỂN TRONG GAME
+-------------------------
+- R            : Nạp đạn (animation 5.00s, tay trái đi theo ổ khóa, miệng nòng & thông nòng).
+- Chuột phải   : Giữ để ngắm (ADS, zoom x1.5, khóa rung bước chân).
+- Chuột trái   : Bắn (tốc độ đạn mặc định 8.0 block/tick).
+- G            : Xem súng (Inspect — đưa súng ra giữa màn hình, 2 tay bám chặt thân súng).
+- O            : Mở màn hình cấu hình trực tiếp (có thể đổi phím trong Controls).
+- Lưu ý        : Khi đang cầm súng, tay phụ bị vô hiệu hóa hoàn toàn (kể cả Totem).
